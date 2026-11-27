@@ -2,21 +2,29 @@
 
 ## Overview
 
-Canopy and Carousel are Ishaan Kumar’s original 2D swarm controllers for acquiring a moving target with bearing-only cameras. The study compares their sensing cost and acquisition rate with the Olfati–Saber and Belief Diffusion baselines.
+I developed Canopy and Carousel to investigate how many drones in a swarm need to see at once to locate a moving target. Both controllers coordinate which cameras are active during bearings-only target acquisition. This repository contains the 2D simulation, the retained trial data, and comparisons with the Olfati–Saber and Belief Diffusion baselines.
 
 In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Both selected baselines acquired the target in more trials in that arena.
 
 ## Motivation
 
-Motion control determines how drones move. Sensing coordination determines which cameras collect bearings. Triangulation needs bearings from multiple positions, so the design problem is to keep enough cameras active for acquisition while limiting redundant camera-on time.
+A camera can tell a drone which direction to look, but a single bearing does not tell it how far away the target is. Bearings from several drones can narrow down that position, provided their viewpoints are sufficiently separated.
+
+I wanted to coordinate how the drones sense as well as how they move. Keeping every camera active adds sensing time, but switching cameras off can remove the viewpoints needed for triangulation. Canopy and Carousel explore that trade-off.
 
 ## Canopy
 
-Canopy steers drones with separation, alignment, and cohesion on a local Delaunay graph. Elected roots exchange motion information, and members align with their root. Root cameras stay on. Five consecutive similar bearings at a root activate its tree’s cameras, and five consecutive misses switch the member cameras off.
+I developed Canopy to organize drones into tree-like groups, with continuously sensing roots deciding when their members should activate their cameras. Five consecutive similar bearings at a root activate its tree’s cameras; five consecutive misses switch the member cameras off.
+
+The drones move using separation, alignment, and cohesion on a local Delaunay graph. Roots exchange motion information, while members align with their root.
 
 ## Carousel
 
-Carousel uses the same initial network and steers at fixed speed by adjusting drone headings. It passes the *parcel*, a bearing-based estimate of the target’s position and velocity, among roots. Up to eight roots search before a parcel exists. Once a root holds the parcel, its camera and, when available, the camera of the reachable tree member with the greatest cross-track separation form the sensing pair.
+I took this one step further with Carousel, rotating sensing responsibility among the roots themselves. A transferable *parcel* carries a bearing-based estimate of the target’s position and velocity from one root to the next.
+
+Up to eight roots search before a parcel exists. Once a root holds the parcel, its camera and, when available, the camera of the reachable tree member with the greatest cross-track separation form the sensing pair. This adds a second viewpoint while limiting camera activation.
+
+Carousel uses the same initial network as Canopy and steers at fixed speed by adjusting drone headings.
 
 ## Algorithm Architecture
 
@@ -24,7 +32,11 @@ Both controllers form local links with an empty-circumcircle test, elect roots b
 
 ![Canopy topology with local links and circled roots in three shaded tree groups](docs/figures/canopy_root_group_assignment.png)
 
+*Canopy divides the local network into tree-like groups. Circled drones are the roots, and the shaded regions show their assigned members.*
+
 ![Carousel architecture showing the parcel holder, its active cross-track member, and the handoff to the next root](docs/figures/carousel_architecture_overview.png)
+
+*Carousel passes the target-state parcel between roots. The parcel holder and its selected cross-track member provide separated sensing viewpoints.*
 
 | Comparison baseline | Steering rule |
 | --- | --- |
@@ -57,6 +69,8 @@ For each baseline, arena, and swarm size, the comparison selects the fixed camer
 
 ![Carousel sensing-cost savings by arena and comparison method, with 95% bootstrap confidence intervals](results/figures/cost_savings_ci.png)
 
+*Positive values indicate lower sensing cost for Carousel; negative values indicate higher cost. The error bars show the saved 95% bootstrap confidence intervals.*
+
 **Acquisition rate by 900 s.** Each rate uses the saved counts from 1,500 trials per method and arena, pooled across the five swarm sizes. [Saved acquisition counts](results/data/time_vs_number_of_acquisitions.csv)
 
 | Arena side | Carousel | Canopy | Olfati–Saber | Belief Diffusion |
@@ -68,6 +82,8 @@ For each baseline, arena, and swarm size, the comparison selects the fixed camer
 Both baselines used less sensing time than Carousel at 500 m. The 1,000 m interval against Belief Diffusion includes zero. The intervals use shared seed IDs as approximate scenario pairs because initial headings differ across controllers. [Per-configuration results](results/data/selected_models_and_summary.csv)
 
 ![Cumulative first acquisitions and confidence bands over 900 seconds in the three arenas](results/figures/time_vs_number_of_acquisitions.png)
+
+*The acquisition curves show how many trials located the target as time passed. They give the acquisition context for the sensing-cost comparison above.*
 
 ## Repository Guide
 
@@ -82,6 +98,10 @@ The release scripts use sibling imports and look for data in `simulation/`. The 
 | Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [retained trial CSV](simulation/results.csv) |
 | Results | Saved comparison summaries and figures | [Data](results/data/), [Figures](results/figures/) |
 | Documentation | Architecture figures and the 2D evaluation guide | [Architecture figures](docs/figures/), [Simulation guide](simulation/README.md), [Python dependencies](simulation/requirements.txt) |
+
+### Usage
+
+The existing setup, trial-running, and figure-generation commands are documented in the [simulation guide](simulation/README.md). Run those commands from the `simulation/` directory so the sibling imports and relative data paths resolve as intended. The saved comparison tables and figures above can be inspected directly without rerunning the study.
 
 ## Author
 
