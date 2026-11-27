@@ -6,6 +6,8 @@ I developed Canopy and Carousel to investigate how many drones in a swarm need t
 
 In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Both selected baselines acquired the target in more trials in that arena.
 
+Accepted for a poster presentation at the **2026 Southwest Robotics Symposium**.
+
 ## Motivation
 
 A camera can tell a drone which direction to look, but a single bearing does not tell it how far away the target is. Bearings from several drones can narrow down that position, provided their viewpoints are sufficiently separated.
