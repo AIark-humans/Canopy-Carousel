@@ -102,7 +102,3 @@ The controller modules, trial runners, and analysis scripts are in [simulation/]
 | Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [trial CSV](simulation/results.csv) |
 | Results | Saved comparison summaries and figures | [Data](results/data/), [Figures](results/figures/) |
 | Documentation | Architecture figures and evaluation notes | [Architecture figures](docs/figures/), [Evaluation notes](simulation/README.md) |
-
-## Author
-
-**Ishaan Kumar** developed Canopy’s root-and-tree sensing policy and Carousel’s rotating camera assignment and parcel-based coordination. [Software citation](CITATION.cff), [code license](LICENSE), [data and figure license](LICENSE-DATA.md)
