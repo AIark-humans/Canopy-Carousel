@@ -91,7 +91,7 @@ Both controllers form local links with an empty-circumcircle test, elect roots b
 
 ## Repository Guide
 
-The release scripts use sibling imports and look for data in `simulation/`. The controller modules, runners, and analysis script share that directory. [Simulation directory](simulation/)
+The controller modules, trial runners, and analysis scripts are in [simulation/](simulation/).
 
 | Area | What to read | Files |
 | --- | --- | --- |
@@ -101,11 +101,7 @@ The release scripts use sibling imports and look for data in `simulation/`. The 
 | Simulation | Shared bearing triangulation and Olfati–Saber loop, target motion, trial scoring, and the batch runner | [`simulation.py`](simulation/simulation.py), [`target.py`](simulation/target.py), [`experiment.py`](simulation/experiment.py), [`run_simulations.py`](simulation/run_simulations.py) |
 | Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [trial CSV](simulation/results.csv) |
 | Results | Saved comparison summaries and figures | [Data](results/data/), [Figures](results/figures/) |
-| Documentation | Architecture figures and the 2D evaluation guide | [Architecture figures](docs/figures/), [Simulation guide](simulation/README.md), [Python dependencies](simulation/requirements.txt) |
-
-### Usage
-
-The existing setup, trial-running, and figure-generation commands are documented in the [simulation guide](simulation/README.md). Run those commands from the `simulation/` directory so the sibling imports and relative data paths resolve as intended. The saved comparison tables and figures above can be inspected directly without rerunning the study.
+| Documentation | Architecture figures and evaluation notes | [Architecture figures](docs/figures/), [Evaluation notes](simulation/README.md) |
 
 ## Author
 
