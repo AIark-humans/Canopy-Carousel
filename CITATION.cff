@@ -1,9 +1,0 @@
-cff-version: 1.2.0
-message: "If you use this software, please cite this release."
-type: software
-title: "Carousel and Canopy: Simulation Evaluation"
-authors:
-  - family-names: Kumar
-    given-names: Ishaan
-version: 1.0.0
-license: MIT
