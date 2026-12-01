@@ -4,13 +4,13 @@ Can a swarm of drones locate a target without keeping every camera active? Canop
 
 Canopy divides the swarm into groups, with a continuously sensing root deciding when other drones should activate their cameras. Carousel extends this idea by rotating sensing responsibility and sharing estimates of the target's position and velocity.
 
-This repository contains the 2D simulation, saved trial data, and comparisons with the Olfati–Saber and Belief Diffusion baselines.
+I developed the 2D simulation and evaluation workflow, conducting **153,000 trials across 510 experimental configurations**. This repository contains the simulation source, saved trial data, and comparisons with the Olfati–Saber and Belief Diffusion baselines.
 
 Accepted for a poster presentation at the **2026 Southwest Robotics Symposium**.
 
 ## Comparative Results
 
-In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Both selected baselines acquired the target in more trials in that arena. In the 500 m arena, both baselines used less sensing time than Carousel.
+In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Both selected baselines acquired the target in more trials in that arena.
 
 A run counts as an acquisition at the first fresh fix triangulated solely from true detections and within 1 m of the target. Sensing cost is measured in active-drone-seconds, the sum of camera-on time across the swarm through acquisition or timeout.
 
