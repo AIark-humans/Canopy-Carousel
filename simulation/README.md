@@ -23,3 +23,14 @@ The arena-specific median-cost comparisons use 5,000 successful-run bootstrap re
 The selected Canopy iteration 60 weights are stated in `experiment.py`. The baseline bond length is 4.8317902627656535 m; the manuscript rounds it to 4.83 m.
 
 The [main project page](../README.md) contains the saved comparison figures and summary tables.
+
+## Quick verification
+
+From the repository root, with the simulation's Python dependencies installed:
+
+```sh
+python simulation/run_simulations.py --quick
+python simulation/make_figures.py --results simulation/results.csv --output-dir simulation/generated_figures
+```
+
+The first command exercises all 510 configurations for five time steps with one seed; it is a smoke test, not a full experiment. The second rebuilds figures and summaries using the archived trials. Generated output is kept separate from the retained results.
