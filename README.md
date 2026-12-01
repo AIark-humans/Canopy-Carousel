@@ -1,4 +1,4 @@
-# Canopy & Carousel: Distributed Sensing for Drone Swarms
+# Canopy & Carousel: Camera Scheduling for Drone Swarms
 
 Can a swarm of drones locate a target without keeping every camera active? Canopy and Carousel are two sensing algorithms I developed to reduce the amount of time drones spend using their cameras while retaining the ability to locate a target through triangulation.
 
@@ -10,7 +10,7 @@ Accepted for a poster presentation at the **2026 Southwest Robotics Symposium**.
 
 ## Comparative Results
 
-In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Both selected baselines acquired the target in more trials in that arena.
+In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Carousel acquired in 72.47% of trials, versus 75.13% for Olfati–Saber and 81.00% for Belief Diffusion.
 
 A run counts as an acquisition at the first fresh fix triangulated solely from true detections and within 1 m of the target. Sensing cost is measured in active-drone-seconds, the sum of camera-on time across the swarm through acquisition or timeout.
 
@@ -41,6 +41,14 @@ Both baselines used less sensing time than Carousel at 500 m. The 1,000 m interv
 ![Cumulative first acquisitions and confidence bands over 900 seconds in the three arenas](results/figures/time_vs_number_of_acquisitions.png)
 
 *The acquisition curves show how many trials located the target as time passed. They give the acquisition context for the sensing-cost comparison above.*
+
+**Supplementary all-run cost.** Including camera-on time from timed-out trials, the archived 2,000 m configurations yield the following descriptive comparison (total active-drone-seconds divided by acquisitions, pooled across swarm sizes). This is distinct from the successful-run median above.
+
+| Controller | Acquisitions / 1,500 | Active-drone-seconds per acquisition |
+| --- | ---: | ---: |
+| Carousel | 1,087 | 1,600 |
+| Belief Diffusion | 1,215 | 1,748 |
+| Olfati–Saber | 1,127 | 2,598 |
 
 ## Motivation
 
@@ -88,6 +96,8 @@ Both controllers form local links with an empty-circumcircle test, elect roots b
 | Trial design | 153,000 trials across 510 configurations, with 300 seeds per configuration |
 | Time step and trial limit | 0.05 s and 900 s |
 | Camera model | 80° forward field of view, range-dependent Johnson detection probability, noisy bearings, and false positives |
+
+The benchmark compares complete controllers, including their motion policies, rather than holding motion fixed to isolate camera scheduling. Groups and network links are formed at initialization. Camera assignments and handoffs are simulated with a shared target-state tracker and idealized coordination; the default benchmark does not measure network latency or packet loss. The offline acquisition scorer uses simulation ground truth. Camera-on time excludes propulsion, computation and communication energy.
 
 ## Repository Guide
 
