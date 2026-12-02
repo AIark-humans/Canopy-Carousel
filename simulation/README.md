@@ -1,14 +1,16 @@
-# Carousel and Canopy: Simulation Evaluation
+<a name="carousel-and-canopy-simulation-evaluation"></a>
 
-This folder contains the controller code and **153,000 retained trials** behind the paper's five figures.
+# Canopy & Carousel: Simulation Evaluation
+
+This folder contains the controller code and **153,000 retained trials** behind the paper's five figures. See the [comparative results](../README.md#comparative-results) for the saved figures and summary tables.
 
 ## Files
 
 | Area | Files |
 | --- | --- |
-| Controllers | `agent.py`, `belief_agent.py`, `canopy_agent.py`, `canopy_simulation.py`, `carousel.py` |
-| Simulation and trial design | `simulation.py`, `target.py`, `experiment.py`, `run_simulations.py` |
-| Retained trials and analysis | `results.csv`, `make_figures.py` |
+| Controllers | [`agent.py`](agent.py), [`belief_agent.py`](belief_agent.py), [`canopy_agent.py`](canopy_agent.py), [`canopy_simulation.py`](canopy_simulation.py), [`carousel.py`](carousel.py) |
+| Simulation and trial design | [`simulation.py`](simulation.py), [`target.py`](target.py), [`experiment.py`](experiment.py), [`run_simulations.py`](run_simulations.py) |
+| Retained trials and analysis | [`results.csv`](results.csv), [`make_figures.py`](make_figures.py) |
 
 The controller modules hold the motion and sensing rules. The four methods share parts of the simulator.
 
@@ -21,8 +23,6 @@ The two static-camera baselines sweep K=2 through `min(20,N)`. For each arena an
 The arena-specific median-cost comparisons use 5,000 successful-run bootstrap resamples. The acquisition curves resample shared seeds across swarm sizes. The savings comparison repeats baseline selection within each of 5,000 shared-seed bootstrap samples, then averages percentage savings across five swarm sizes. Shared seeds are approximate scenario pairs because controllers initialize headings differently.
 
 The selected Canopy iteration 60 weights are stated in `experiment.py`. The baseline bond length is 4.8317902627656535 m; the manuscript rounds it to 4.83 m.
-
-The [main project page](../README.md) contains the saved comparison figures and summary tables.
 
 ## Quick verification
 

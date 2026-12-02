@@ -8,7 +8,9 @@ I developed the 2D simulation and evaluation workflow, conducting **153,000 tria
 
 Accepted for a poster presentation at the **2026 Southwest Robotics Symposium**.
 
-## Comparative Results
+[Comparative results](#comparative-results) · [Algorithm architecture](#algorithm-architecture) · [Simulation environment](#simulation-environment) · [Repository guide](#repository-guide)
+
+## Comparative results
 
 In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Carousel acquired in 72.47% of trials, versus 75.13% for Olfati–Saber and 81.00% for Belief Diffusion.
 
@@ -16,7 +18,9 @@ A run counts as an acquisition at the first fresh fix triangulated solely from t
 
 For each baseline, arena, and swarm size, the comparison selects the fixed camera count with the lowest successful-run median cost among counts that acquired in at least as many trials as Carousel.
 
-**Carousel sensing-cost savings.** The table averages percentage reductions in successful-run median active-drone-seconds across the five swarm sizes. Brackets show 95% bootstrap confidence intervals. Negative values indicate higher cost for Carousel. [Saved savings and intervals](results/data/cost_savings.csv)
+### Carousel sensing-cost savings
+
+The table averages percentage reductions in successful-run median active-drone-seconds across the five swarm sizes. Brackets show 95% bootstrap confidence intervals. Negative values indicate higher cost for Carousel. [Saved savings and intervals](results/data/cost_savings.csv)
 
 | Arena side | vs. Olfati–Saber | vs. Belief Diffusion | vs. Canopy |
 | --- | ---: | ---: | ---: |
@@ -24,11 +28,15 @@ For each baseline, arena, and swarm size, the comparison selects the fixed camer
 | 1,000 m | 31.10% [21.51%, 36.08%] | 4.77% [−7.26%, 9.83%] | 47.98% [42.15%, 54.00%] |
 | 2,000 m | **44.07%** [35.88%, 51.61%] | **29.65%** [20.93%, 36.36%] | 39.16% [30.89%, 45.13%] |
 
-![Carousel sensing-cost savings by arena and comparison method, with 95% bootstrap confidence intervals](results/figures/cost_savings_ci.png)
+<p align="center">
+  <a href="results/figures/cost_savings_ci.png"><img src="results/figures/cost_savings_ci.png" alt="Carousel sensing-cost savings by arena and comparison method, with 95% bootstrap confidence intervals" width="720"></a>
+  <br>
+  <em>Error bars mark the 95% bootstrap confidence intervals from the table.</em>
+</p>
 
-*Positive values indicate lower sensing cost for Carousel; negative values indicate higher cost. The error bars show the saved 95% bootstrap confidence intervals.*
+### Acquisition rate by 900 s
 
-**Acquisition rate by 900 s.** Each rate uses the saved counts from 1,500 trials per method and arena, pooled across the five swarm sizes. [Saved acquisition counts](results/data/time_vs_number_of_acquisitions.csv)
+Each rate uses the saved counts from 1,500 trials per method and arena, pooled across the five swarm sizes. [Saved acquisition counts](results/data/time_vs_number_of_acquisitions.csv)
 
 | Arena side | Carousel | Canopy | Olfati–Saber | Belief Diffusion |
 | --- | ---: | ---: | ---: | ---: |
@@ -38,11 +46,15 @@ For each baseline, arena, and swarm size, the comparison selects the fixed camer
 
 Both baselines used less sensing time than Carousel at 500 m. The 1,000 m interval against Belief Diffusion includes zero. The intervals use shared seed IDs as approximate scenario pairs because initial headings differ across controllers. [Per-configuration results](results/data/selected_models_and_summary.csv)
 
-![Cumulative first acquisitions and confidence bands over 900 seconds in the three arenas](results/figures/time_vs_number_of_acquisitions.png)
+<p align="center">
+  <a href="results/figures/time_vs_number_of_acquisitions.png"><img src="results/figures/time_vs_number_of_acquisitions.png" alt="Cumulative first acquisitions and confidence bands over 900 seconds in the three arenas" width="720"></a>
+  <br>
+  <em>Cumulative first acquisitions provide context for the sensing-cost comparison.</em>
+</p>
 
-*The acquisition curves show how many trials located the target as time passed. They give the acquisition context for the sensing-cost comparison above.*
+### Supplementary all-run cost
 
-**Supplementary all-run cost.** Including camera-on time from timed-out trials, the archived 2,000 m configurations yield the following descriptive comparison (total active-drone-seconds divided by acquisitions, pooled across swarm sizes). This is distinct from the successful-run median above.
+Including camera-on time from timed-out trials, the archived 2,000 m configurations yield the following descriptive comparison (total active-drone-seconds divided by acquisitions, pooled across swarm sizes). This is distinct from the successful-run median above.
 
 | Controller | Acquisitions / 1,500 | Active-drone-seconds per acquisition |
 | --- | ---: | ---: |
@@ -56,13 +68,23 @@ A camera can tell a drone which direction to look, but a single bearing does not
 
 I wanted to coordinate how the drones sense as well as how they move. Keeping every camera active adds sensing time, but switching cameras off can remove the viewpoints needed for triangulation. Canopy and Carousel explore that trade-off.
 
-## Canopy
+## Algorithm architecture
+
+Both controllers form local links with an empty-circumcircle test, elect roots by degree, and assign members to roots with a breadth-first traversal.
+
+### Canopy
 
 I developed Canopy to organize drones into tree-like groups, with continuously sensing roots deciding when their members should activate their cameras. Five consecutive similar bearings at a root activate its tree’s cameras; five consecutive misses switch the member cameras off.
 
 The drones move using separation, alignment, and cohesion on a local Delaunay graph. Roots exchange motion information, while members align with their root.
 
-## Carousel
+<p align="center">
+  <a href="docs/figures/canopy_root_group_assignment.png"><img src="docs/figures/canopy_root_group_assignment.png" alt="Canopy topology with local links and circled roots in three shaded tree groups" width="720"></a>
+  <br>
+  <em>Canopy divides the local network into tree-like groups. Circled drones are the roots, and the shaded regions show their assigned members.</em>
+</p>
+
+### Carousel
 
 I took this one step further with Carousel, rotating sensing responsibility among the roots themselves. A transferable *parcel* carries a bearing-based estimate of the target’s position and velocity from one root to the next.
 
@@ -70,24 +92,20 @@ Up to eight roots search before a parcel exists. Once a root holds the parcel, i
 
 Carousel uses the same initial network as Canopy and steers at fixed speed by adjusting drone headings.
 
-## Algorithm Architecture
+<p align="center">
+  <a href="docs/figures/carousel_architecture_overview.png"><img src="docs/figures/carousel_architecture_overview.png" alt="Carousel architecture showing the parcel holder, its active cross-track member, and the handoff to the next root" width="720"></a>
+  <br>
+  <em>Carousel passes the target-state parcel between roots. The parcel holder and its selected cross-track member provide separated sensing viewpoints.</em>
+</p>
 
-Both controllers form local links with an empty-circumcircle test, elect roots by degree, and assign members to roots with a breadth-first traversal.
-
-![Canopy topology with local links and circled roots in three shaded tree groups](docs/figures/canopy_root_group_assignment.png)
-
-*Canopy divides the local network into tree-like groups. Circled drones are the roots, and the shaded regions show their assigned members.*
-
-![Carousel architecture showing the parcel holder, its active cross-track member, and the handoff to the next root](docs/figures/carousel_architecture_overview.png)
-
-*Carousel passes the target-state parcel between roots. The parcel holder and its selected cross-track member provide separated sensing viewpoints.*
+### Comparison baselines
 
 | Comparison baseline | Steering rule |
 | --- | --- |
 | Olfati–Saber | Uses an alpha-lattice for flocking and a virtual leader steered by the shared triangulated fix. |
 | Belief Diffusion | Uses the same alpha-lattice and steers each drone toward a local estimate averaged with its neighbors’ estimates. |
 
-## Simulation Environment
+## Simulation environment
 
 | Setting | Value |
 | --- | --- |
@@ -97,9 +115,9 @@ Both controllers form local links with an empty-circumcircle test, elect roots b
 | Time step and trial limit | 0.05 s and 900 s |
 | Camera model | 80° forward field of view, range-dependent Johnson detection probability, noisy bearings, and false positives |
 
-The benchmark compares complete controllers, including their motion policies, rather than holding motion fixed to isolate camera scheduling. Groups and network links are formed at initialization. Camera assignments and handoffs are simulated with a shared target-state tracker and idealized coordination; the default benchmark does not measure network latency or packet loss. The offline acquisition scorer uses simulation ground truth. Camera-on time excludes propulsion, computation and communication energy.
+The benchmark compares complete controllers, including their motion policies, rather than holding motion fixed to isolate camera scheduling. Groups and network links are formed at initialization. Camera assignments and handoffs are simulated with a shared target-state tracker and idealized coordination; the default benchmark does not measure network latency or packet loss. The offline acquisition scorer uses simulation ground truth. Camera-on time excludes propulsion, computation, and communication energy.
 
-## Repository Guide
+## Repository guide
 
 The controller modules, trial runners, and analysis scripts are in [simulation/](simulation/).
 
@@ -112,3 +130,5 @@ The controller modules, trial runners, and analysis scripts are in [simulation/]
 | Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [trial CSV](simulation/results.csv) |
 | Results | Saved comparison summaries and figures | [Data](results/data/), [Figures](results/figures/) |
 | Documentation | Architecture figures and evaluation notes | [Architecture figures](docs/figures/), [Evaluation notes](simulation/README.md) |
+
+[Software license](LICENSE) · [Data and figure license](LICENSE-DATA.md)
