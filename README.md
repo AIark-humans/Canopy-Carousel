@@ -2,7 +2,7 @@
 
 I developed Canopy and Carousel so drones could share the work of locating an object without keeping every camera active. Canopy keeps a lead camera active within each group; Carousel rotates that responsibility. I wrote the 2D simulator and tested both designs in **153,000 trials across 510 configurations**.
 
-**Up to 44% less camera time on successful runs.** In the 2 km simulated arena, Carousel cut median camera-on time by **44% versus Olfati–Saber** and **30% versus Belief Diffusion** among successful runs. It located the object in **72%** of trials, versus **75%** and **81%**, respectively.
+**Up to 44% less camera time on successful runs.** In the 2 km simulated arena, Carousel cut median camera-on time by **44% versus Olfati–Saber** and **30% versus Belief Diffusion** among successful runs. It located the object in **72%** of trials, versus **75%** and **81%**, respectively. Including timed-out trials, Carousel used **1,600 camera-on seconds per acquisition** across the swarm, versus **2,598** and **1,748**, respectively.
 
 **Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium.
 
@@ -14,7 +14,7 @@ In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **4
 
 A run counts as an acquisition at the first fresh fix triangulated solely from true detections and within 1 m of the target. Sensing cost is measured in active-drone-seconds, the sum of camera-on time across the swarm through acquisition or timeout.
 
-For each baseline, arena, and swarm size, the comparison selects the fixed camera count with the lowest successful-run median cost among counts that acquired in at least as many trials as Carousel.
+For Olfati–Saber and Belief Diffusion, in each arena and at each swarm size, the comparison selects the fixed camera count with the lowest successful-run median cost among counts that acquired in at least as many trials as Carousel.
 
 ### Carousel sensing-cost savings
 
