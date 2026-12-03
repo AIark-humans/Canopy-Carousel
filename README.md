@@ -6,6 +6,8 @@ I developed Canopy and Carousel so drones could share the work of locating an ob
 
 **Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium.
 
+**Status:** Simulation benchmark completed; poster accepted for presentation.
+
 [Comparative results](#comparative-results) · [Algorithm architecture](#algorithm-architecture) · [Simulation environment](#simulation-environment) · [Repository guide](#repository-guide)
 
 ## Comparative results
@@ -114,6 +116,10 @@ Carousel uses the same initial network as Canopy and steers at fixed speed by ad
 | Camera model | 80° forward field of view, range-dependent Johnson detection probability, noisy bearings, and false positives |
 
 The benchmark compares complete controllers, including their motion policies, rather than holding motion fixed to isolate camera scheduling. Groups and network links are formed at initialization. Camera assignments and handoffs are simulated with a shared target-state tracker and idealized coordination; the default benchmark does not measure network latency or packet loss. The offline acquisition scorer uses simulation ground truth. Camera-on time excludes propulsion, computation, and communication energy.
+
+## Future work
+
+A natural next step would be to test camera coordination with communication delays and packet loss, then evaluate the approach on physical drones.
 
 ## Repository guide
 
