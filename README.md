@@ -1,12 +1,10 @@
 # Canopy & Carousel: Camera Scheduling for Drone Swarms
 
-Can a swarm of drones locate a target without keeping every camera active? Canopy and Carousel are two sensing algorithms I developed to reduce the amount of time drones spend using their cameras while retaining the ability to locate a target through triangulation.
+I developed Canopy and Carousel so drones could share the work of locating an object without keeping every camera active. Canopy keeps a lead camera active within each group; Carousel rotates that responsibility. I wrote the 2D simulator and tested both designs in **153,000 trials across 510 configurations**.
 
-Canopy divides the swarm into groups, with a continuously sensing root deciding when other drones should activate their cameras. Carousel extends this idea by rotating sensing responsibility and sharing estimates of the target's position and velocity.
+**Up to 44% less camera time on successful runs.** In the 2 km simulated arena, Carousel cut median camera-on time by **44% versus Olfati–Saber** and **30% versus Belief Diffusion** among successful runs. It located the object in **72%** of trials, versus **75%** and **81%**, respectively.
 
-I developed the 2D simulation and evaluation workflow, conducting **153,000 trials across 510 experimental configurations**. This repository contains the simulation source, saved trial data, and comparisons with the Olfati–Saber and Belief Diffusion baselines.
-
-Accepted for a poster presentation at the **2026 Southwest Robotics Symposium**.
+**Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium.
 
 [Comparative results](#comparative-results) · [Algorithm architecture](#algorithm-architecture) · [Simulation environment](#simulation-environment) · [Repository guide](#repository-guide)
 
