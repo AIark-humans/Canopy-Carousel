@@ -4,7 +4,7 @@ I developed Canopy and Carousel so drones could share the work of locating an ob
 
 **Up to 44% less camera time on successful runs.** In the 2 km simulated arena, Carousel cut median camera-on time by **44% versus Olfati–Saber** and **30% versus Belief Diffusion** among successful runs. It located the object in **72%** of trials, versus **75%** and **81%**, respectively. Including timed-out trials, Carousel used **1,600 camera-on seconds per acquisition** across the swarm, versus **2,598** and **1,748**, respectively.
 
-**Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium.
+**Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium at Arizona State University (Tempe, AZ).
 
 **Status:** Simulation benchmark completed; poster accepted for presentation.
 
