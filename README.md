@@ -6,7 +6,7 @@ I developed Canopy and Carousel so drones could share the work of locating an ob
 
 **Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium at Arizona State University (Tempe, AZ).
 
-**Status:** Simulation benchmark completed; poster accepted for presentation.
+**Status:** Ongoing research; simulation benchmark completed and poster accepted for presentation.
 
 [Comparative results](#comparative-results) · [Algorithm architecture](#algorithm-architecture) · [Simulation environment](#simulation-environment) · [Repository guide](#repository-guide)
 
