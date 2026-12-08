@@ -4,7 +4,7 @@ I developed Canopy and Carousel so drones could share the work of locating an ob
 
 **Up to 44% less camera time on successful runs.** In the 2 km simulated arena, Carousel cut median camera-on time by **44% versus Olfati–Saber** and **30% versus Belief Diffusion** among successful runs. It located the object in **72%** of trials, versus **75%** and **81%**, respectively. Including timed-out trials, Carousel used **1,600 camera-on seconds per acquisition** across the swarm, versus **2,598** and **1,748**, respectively.
 
-**Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium at Arizona State University (Tempe, AZ).
+**Recognition:** Poster accepted for the 2026 Southwest Robotics Symposium at Arizona State University (Tempe, Arizona).
 
 **Status:** Ongoing research; simulation benchmark completed and poster accepted for presentation.
 
@@ -44,7 +44,7 @@ Each rate uses the saved counts from 1,500 trials per method and arena, pooled a
 | 1,000 m | 99.40% | 99.53% | 99.60% | 100% |
 | 2,000 m | 72.47% | 68.27% | 75.13% | 81.00% |
 
-Both baselines used less sensing time than Carousel at 500 m. The 1,000 m interval against Belief Diffusion includes zero. The intervals use shared seed IDs as approximate scenario pairs because initial headings differ across controllers. [Per-configuration results](results/data/selected_models_and_summary.csv)
+Both baselines used less sensing time than Carousel at 500 m. The 1,000 m interval against Belief Diffusion includes zero. The intervals use shared seed identifiers as approximate scenario pairs because initial headings differ across controllers. [Per-configuration results](results/data/selected_models_and_summary.csv)
 
 <p align="center">
   <a href="results/figures/time_vs_number_of_acquisitions.png"><img src="results/figures/time_vs_number_of_acquisitions.png" alt="Cumulative first acquisitions and confidence bands over 900 seconds in the three arenas" width="720"></a>
@@ -131,7 +131,7 @@ The controller modules, trial runners, and analysis scripts are in [simulation/]
 | Carousel | Heading control, parcel updates and handoff, and camera selection | [`carousel.py`](simulation/carousel.py) |
 | Baselines | Olfati–Saber flocking, local belief diffusion, and the reference Reynolds boids controller | [`agent.py`](simulation/agent.py), [`belief_agent.py`](simulation/belief_agent.py), [`reynolds.py`](simulation/reynolds.py) |
 | Simulation | Shared bearing triangulation and Olfati–Saber loop, target motion, trial scoring, and the batch runner | [`simulation.py`](simulation/simulation.py), [`target.py`](simulation/target.py), [`experiment.py`](simulation/experiment.py), [`run_simulations.py`](simulation/run_simulations.py) |
-| Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [trial CSV](simulation/results.csv) |
+| Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [trial comma-separated values (CSV) file](simulation/results.csv) |
 | Results | Saved comparison summaries and figures | [Data](results/data/), [Figures](results/figures/) |
 | Documentation | Architecture figures and evaluation notes | [Architecture figures](docs/figures/), [Evaluation notes](simulation/README.md) |
 
