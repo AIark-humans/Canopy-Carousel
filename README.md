@@ -1,6 +1,6 @@
 # Canopy & Carousel
 
-**TL;DR:** I developed two algorithms for scheduling cameras in drone swarms and wrote a 2D simulator to test them. In a 2 km arena, Carousel used 44% less camera time than Olfati–Saber and 30% less than Belief Diffusion on successful runs, with a lower acquisition rate.
+**Summary:** I developed two algorithms for scheduling cameras in drone swarms and wrote a 2D simulator to test them. In a 2 km arena, Carousel used 44% less camera time than Olfati–Saber and 30% less than Belief Diffusion on successful runs, with a lower acquisition rate.
 
 **Status:** Ongoing research.
 
@@ -57,4 +57,4 @@ Carousel performed best relative to the baselines in the largest arena, but both
 
 ## Recognition
 
-Poster accepted for the 2026 Southwest Robotics Symposium at Arizona State University (Tempe, AZ).
+Poster accepted for the 2026 Southwest Robotics Symposium at Arizona State University (Tempe, Arizona).
