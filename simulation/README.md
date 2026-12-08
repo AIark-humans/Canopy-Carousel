@@ -2,7 +2,7 @@
 
 # Canopy & Carousel: Simulation Evaluation
 
-This folder contains the controller code and **153,000 retained trials** behind the paper's five figures. See the [comparative results](../README.md#comparative-results) for the saved figures and summary tables.
+This folder contains the controller code and **153,000 retained trials** behind the paper's five figures. See the [comparative results](../README.md#results) for the saved figures and summary tables.
 
 ## Files
 
