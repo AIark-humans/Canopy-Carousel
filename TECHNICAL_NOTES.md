@@ -29,7 +29,7 @@ The table averages percentage reductions in successful-run median active-drone-s
 | 2,000 m | **44.07%** [35.88%, 51.61%] | **29.65%** [20.93%, 36.36%] | 39.16% [30.89%, 45.13%] |
 
 <p align="center">
-  <a href="results/figures/cost_savings_ci.png"><img src="results/figures/cost_savings_ci.png" alt="Carousel sensing-cost savings by arena and comparison method, with 95% bootstrap confidence intervals" width="720"></a>
+  <a href="results/figures/cost_savings_ci.png"><img src="results/figures/cost_savings_ci.png" alt="Carousel sensing-cost savings by arena and comparison method, with 95% bootstrap confidence intervals" width="640"></a>
   <br>
   <em>Error bars mark the 95% bootstrap confidence intervals from the table.</em>
 </p>
@@ -47,7 +47,7 @@ Each rate uses the saved counts from 1,500 trials per method and arena, pooled a
 Both baselines used less sensing time than Carousel at 500 m. The 1,000 m interval against Belief Diffusion includes zero. The intervals use shared seed identifiers as approximate scenario pairs because initial headings differ across controllers. [Per-configuration results](results/data/selected_models_and_summary.csv)
 
 <p align="center">
-  <a href="results/figures/time_vs_number_of_acquisitions.png"><img src="results/figures/time_vs_number_of_acquisitions.png" alt="Cumulative first acquisitions and confidence bands over 900 seconds in the three arenas" width="720"></a>
+  <a href="results/figures/time_vs_number_of_acquisitions.png"><img src="results/figures/time_vs_number_of_acquisitions.png" alt="Cumulative first acquisitions and confidence bands over 900 seconds in the three arenas" width="640"></a>
   <br>
   <em>Cumulative first acquisitions provide context for the sensing-cost comparison.</em>
 </p>
@@ -79,7 +79,7 @@ I developed Canopy to organize drones into tree-like groups, with continuously s
 The drones move using separation, alignment, and cohesion on a local Delaunay graph. Roots exchange motion information, while members align with their root.
 
 <p align="center">
-  <a href="docs/figures/canopy_root_group_assignment.png"><img src="docs/figures/canopy_root_group_assignment.png" alt="Canopy topology with local links and circled roots in three shaded tree groups" width="720"></a>
+  <a href="docs/figures/canopy_root_group_assignment.png"><img src="docs/figures/canopy_root_group_assignment.png" alt="Canopy topology with local links and circled roots in three shaded tree groups" width="640"></a>
   <br>
   <em>Canopy divides the local network into tree-like groups. Circled drones are the roots, and the shaded regions show their assigned members.</em>
 </p>
@@ -93,7 +93,7 @@ Up to eight roots search before a parcel exists. Once a root holds the parcel, i
 Carousel uses the same initial network as Canopy and steers at fixed speed by adjusting drone headings.
 
 <p align="center">
-  <a href="docs/figures/carousel_architecture_overview.png"><img src="docs/figures/carousel_architecture_overview.png" alt="Carousel architecture showing the parcel holder, its active cross-track member, and the handoff to the next root" width="720"></a>
+  <a href="docs/figures/carousel_architecture_overview.png"><img src="docs/figures/carousel_architecture_overview.png" alt="Carousel architecture showing the parcel holder, its active cross-track member, and the handoff to the next root" width="640"></a>
   <br>
   <em>Carousel passes the target-state parcel between roots. The parcel holder and its selected cross-track member provide separated sensing viewpoints.</em>
 </p>

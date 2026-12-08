@@ -15,9 +15,13 @@ I wrote the simulator and developed two controllers based on local Delaunay link
 - **Canopy:** Each group's root keeps its camera on and activates its members when it detects consistent bearings.
 - **Carousel:** Roots pass a target position and velocity estimate between groups. Once an estimate exists, the current holder and an available member with a separated viewpoint do the sensing.
 
-![Canopy group assignment](https://github.com/AIark-humans/Canopy-Carousel/blob/main/docs/figures/canopy_root_group_assignment.png)
+<p align="center">
+  <img src="docs/figures/canopy_root_group_assignment.png" alt="Canopy group assignment" width="640">
+</p>
 
-![Carousel camera assignment and handoff](https://github.com/AIark-humans/Canopy-Carousel/blob/main/docs/figures/carousel_architecture_overview.png)
+<p align="center">
+  <img src="docs/figures/carousel_architecture_overview.png" alt="Carousel camera assignment and handoff" width="640">
+</p>
 
 I ran 153,000 trials across 510 configurations, varying the arena (500–2,000 m), swarm size (10–30 drones) and controller. A successful acquisition required a triangulated fix within 1 m of the target, using true detections, within 900 seconds.
 
@@ -31,7 +35,9 @@ Savings in median camera-on time on successful runs, averaged across swarm sizes
 | 1,000 m | 31.10% [21.51%, 36.08%] | 4.77% [−7.26%, 9.83%] | 47.98% [42.15%, 54.00%] |
 | 2,000 m | 44.07% [35.88%, 51.61%] | 29.65% [20.93%, 36.36%] | 39.16% [30.89%, 45.13%] |
 
-![Camera-on time savings](https://github.com/AIark-humans/Canopy-Carousel/blob/main/results/figures/cost_savings_ci.png)
+<p align="center">
+  <img src="results/figures/cost_savings_ci.png" alt="Camera-on time savings" width="640">
+</p>
 
 Acquisition rates by 900 seconds:
 
@@ -41,7 +47,9 @@ Acquisition rates by 900 seconds:
 | 1,000 m | 99.40% | 99.53% | 99.60% | 100% |
 | 2,000 m | 72.47% | 68.27% | 75.13% | 81.00% |
 
-![Acquisitions over time](https://github.com/AIark-humans/Canopy-Carousel/blob/main/results/figures/time_vs_number_of_acquisitions.png)
+<p align="center">
+  <img src="results/figures/time_vs_number_of_acquisitions.png" alt="Acquisitions over time" width="640">
+</p>
 
 Including timed-out trials in the 2 km arena:
 
