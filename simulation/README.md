@@ -16,13 +16,13 @@ The controller modules hold the motion and sensing rules. The four methods share
 
 ## Evaluation
 
-The trial design covers **510 configurations with 300 seeds each**. Each trial lasts at most 900 seconds of simulated time. Sensing cost is the sum of active cameras × 0.05 seconds until acquisition or timeout.
+The trial design covers **510 configurations with 300 seeds each**. Each trial lasts at most 900 seconds of simulated time. At each time step, the simulator adds 0.05 seconds of sensing cost for each active camera. It stops counting at acquisition or timeout.
 
-The two static-camera baselines sweep K=2 through `min(20,N)`. For each arena and swarm size, the analysis selects the baseline with the lowest successful-run median sensing cost among those with at least as many acquisitions as Carousel; ties go to smaller K. Carousel and Canopy use their dynamic camera schedules.
+For the two fixed-camera-count baselines, the number of active cameras (`K`) ranges from 2 to `min(20, N)`, where `N` is the swarm size. For each arena and swarm size, the analysis selects the baseline with the lowest successful-run median sensing cost among those with at least as many acquisitions as Carousel. Ties go to the smaller camera count. Carousel and Canopy use their dynamic camera schedules.
 
 The arena-specific median-cost comparisons use 5,000 successful-run bootstrap resamples. The acquisition curves resample shared seeds across swarm sizes. The savings comparison repeats baseline selection within each of 5,000 shared-seed bootstrap samples, then averages percentage savings across five swarm sizes. Shared seeds are approximate scenario pairs because controllers initialize headings differently.
 
-The selected Canopy iteration 60 weights are stated in `experiment.py`. The baseline bond length is 4.8317902627656535 m; the manuscript rounds it to 4.83 m.
+`experiment.py` lists the Canopy weights selected at iteration 60. The manuscript rounds the baseline bond length from 4.8317902627656535 m to 4.83 m.
 
 ## Quick verification
 

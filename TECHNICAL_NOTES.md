@@ -12,11 +12,11 @@ I developed Canopy and Carousel so drones could share the work of locating an ob
 
 ## Comparative results
 
-In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Carousel acquired in 72.47% of trials, versus 75.13% for Olfati–Saber and 81.00% for Belief Diffusion.
+In the 2,000 m arena, Carousel reduced successful-run median sensing cost by **44.07% versus Olfati–Saber** and **29.65% versus Belief Diffusion**, averaged across swarm sizes. Carousel located the target in 72.47% of trials, versus 75.13% for Olfati–Saber and 81.00% for Belief Diffusion.
 
 A run counts as an acquisition at the first fresh fix triangulated solely from true detections and within 1 m of the target. Sensing cost is measured in active-drone-seconds, the sum of camera-on time across the swarm through acquisition or timeout.
 
-For Olfati–Saber and Belief Diffusion, in each arena and at each swarm size, the comparison selects the fixed camera count with the lowest successful-run median cost among counts that acquired in at least as many trials as Carousel.
+For Olfati–Saber and Belief Diffusion, in each arena and at each swarm size, the comparison selects the fixed camera count with the lowest successful-run median cost among camera counts that located the target at least as often as Carousel.
 
 ### Carousel sensing-cost savings
 
@@ -86,7 +86,7 @@ The drones move using separation, alignment, and cohesion on a local Delaunay gr
 
 ### Carousel
 
-I took this one step further with Carousel, rotating sensing responsibility among the roots themselves. A transferable *parcel* carries a bearing-based estimate of the target’s position and velocity from one root to the next.
+In Carousel, sensing responsibility rotates among the roots. A transferable *parcel* carries a bearing-based estimate of the target’s position and velocity from one root to the next.
 
 Up to eight roots search before a parcel exists. Once a root holds the parcel, its camera and, when available, the camera of the reachable tree member with the greatest cross-track separation form the sensing pair. This adds a second viewpoint while limiting camera activation.
 
@@ -131,7 +131,7 @@ The controller modules, trial runners, and analysis scripts are in [simulation/]
 | Carousel | Heading control, parcel updates and handoff, and camera selection | [`carousel.py`](simulation/carousel.py) |
 | Baselines | Olfati–Saber flocking, local belief diffusion, and the reference Reynolds boids controller | [`agent.py`](simulation/agent.py), [`belief_agent.py`](simulation/belief_agent.py), [`reynolds.py`](simulation/reynolds.py) |
 | Simulation | Shared bearing triangulation and Olfati–Saber loop, target motion, trial scoring, and the batch runner | [`simulation.py`](simulation/simulation.py), [`target.py`](simulation/target.py), [`experiment.py`](simulation/experiment.py), [`run_simulations.py`](simulation/run_simulations.py) |
-| Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [trial comma-separated values (CSV) file](simulation/results.csv) |
+| Analysis | Existing analysis and plotting entry point and its input data | [`make_figures.py`](simulation/make_figures.py), [trial data (CSV)](simulation/results.csv) |
 | Results | Saved comparison summaries and figures | [Data](results/data/), [Figures](results/figures/) |
 | Documentation | Architecture figures and evaluation notes | [Architecture figures](docs/figures/), [Evaluation notes](simulation/README.md) |
 

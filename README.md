@@ -1,6 +1,6 @@
 # Canopy & Carousel
 
-**Summary:** I developed two algorithms for scheduling cameras in drone swarms and wrote a 2D simulator to test them. In a 2 km arena, Carousel used 44% less camera time than Olfati–Saber and 30% less than Belief Diffusion on successful runs, with a lower acquisition rate.
+I developed two algorithms for scheduling cameras in drone swarms and independently wrote a 2D simulator to test them. In the 2 km arena, Carousel reduced median camera-on time on successful runs by 44% compared with Olfati–Saber and 30% compared with Belief Diffusion. Carousel located the target in 72% of trials, compared with 75% and 81% for the two baselines.
 
 **Status:** Ongoing research.
 
@@ -10,7 +10,7 @@ One camera can measure a bearing to an object, but two separated viewpoints are 
 
 ## What I did
 
-I wrote the simulator and developed two controllers based on local Delaunay links and degree-based root election:
+Both controllers use local Delaunay links and select group leaders (roots) by the number of connections each drone has.
 
 - **Canopy:** Each group's root keeps its camera on and activates its members when it detects consistent bearings.
 - **Carousel:** Roots pass a target position and velocity estimate between groups. Once an estimate exists, the current holder and an available member with a separated viewpoint do the sensing.
@@ -23,11 +23,11 @@ I wrote the simulator and developed two controllers based on local Delaunay link
   <img src="docs/figures/carousel_architecture_overview.png" alt="Carousel camera assignment and handoff" width="640">
 </p>
 
-I ran 153,000 trials across 510 configurations, varying the arena (500–2,000 m), swarm size (10–30 drones) and controller. A successful acquisition required a triangulated fix within 1 m of the target, using true detections, within 900 seconds.
+I ran 153,000 trials across 510 configurations, varying the arena (500–2,000 m), swarm size (10–30 drones), and controller. A trial succeeded if true detections produced a triangulated position within 1 m of the target before the 900-second trial ended.
 
 ## Results
 
-Savings in median camera-on time on successful runs, averaged across swarm sizes (95% bootstrap confidence intervals):
+The table shows Carousel’s percentage savings in median camera-on time on successful runs, averaged across swarm sizes. Brackets give 95% bootstrap confidence intervals. Negative values mean Carousel used more camera time.
 
 | Arena side | vs. Olfati–Saber | vs. Belief Diffusion | vs. Canopy |
 | --- | ---: | ---: | ---: |
@@ -39,7 +39,7 @@ Savings in median camera-on time on successful runs, averaged across swarm sizes
   <img src="results/figures/cost_savings_ci.png" alt="Camera-on time savings" width="640">
 </p>
 
-Acquisition rates by 900 seconds:
+### Acquisition rate by 900 seconds
 
 | Arena side | Carousel | Canopy | Olfati–Saber | Belief Diffusion |
 | --- | ---: | ---: | ---: | ---: |
@@ -51,7 +51,9 @@ Acquisition rates by 900 seconds:
   <img src="results/figures/time_vs_number_of_acquisitions.png" alt="Acquisitions over time" width="640">
 </p>
 
-Including timed-out trials in the 2 km arena:
+### Camera-on time including timeouts
+
+For the 2 km arena, the table divides total camera-on time from all trials by the number of acquisitions.
 
 | Controller | Acquisitions / 1,500 | Camera-on seconds per acquisition |
 | --- | ---: | ---: |
@@ -59,9 +61,9 @@ Including timed-out trials in the 2 km arena:
 | Belief Diffusion | 1,215 | 1,748 |
 | Olfati–Saber | 1,127 | 2,598 |
 
-Carousel performed best relative to the baselines in the largest arena, but both baselines used less camera time at 500 m. The benchmark compares complete controllers, not camera scheduling alone. Camera-on time is not total energy consumption; communication delays and physical flight were not tested.
+Carousel performed best relative to the baselines in the largest arena, but both baselines used less camera time at 500 m. The controllers differ in both movement and camera scheduling, so either can affect the results. Camera-on time measures sensing activity. The simulations assume ideal communication and do not measure flight energy.
 
-[Simulation code](https://github.com/AIark-humans/Canopy-Carousel/blob/main/simulation/) · [Data](https://github.com/AIark-humans/Canopy-Carousel/blob/main/results/data/) · [Evaluation notes](https://github.com/AIark-humans/Canopy-Carousel/blob/main/simulation/README.md) · [Technical notes](TECHNICAL_NOTES.md) · [Licenses](https://github.com/AIark-humans/Canopy-Carousel/blob/main/LICENSE) / [Data license](https://github.com/AIark-humans/Canopy-Carousel/blob/main/LICENSE-DATA.md)
+[Simulation code](simulation/) · [Data](results/data/) · [Evaluation notes](simulation/README.md) · [Technical notes](TECHNICAL_NOTES.md) · [Software license](LICENSE) · [Data and figure license](LICENSE-DATA.md)
 
 ## Recognition
 
